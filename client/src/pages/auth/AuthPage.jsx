@@ -24,7 +24,7 @@ const HERO_CATEGORIES = [
 ]
 
 const inputClassName =
-  'w-full h-11 rounded-md border border-[#DEDCD6] bg-white px-3 text-sm text-[#1A1A1A] placeholder:text-[#5F6360]/70 transition-colors focus:border-[#1B3B2B] focus:outline-none focus:ring-2 focus:ring-[#1B3B2B]/15'
+  'w-full h-11 rounded-md border border-[#262630] bg-[#16161D] px-3 text-sm text-[#F3F4F6] placeholder:text-[#9CA3AF]/75 transition-colors focus:border-[#3B82F6] focus:outline-none focus:ring-2 focus:ring-[#3B82F6]/20'
 
 function BrandHeader({ compact = false }) {
   return (
@@ -37,10 +37,10 @@ function BrandHeader({ compact = false }) {
         }`}
       />
       <div className="flex flex-col leading-tight">
-        <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#1A1A1A]">
+        <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#F3F4F6]">
           KATHMANDU UNIVERSITY
         </span>
-        <span className="text-xs text-[#5F6360]">Student Marketplace</span>
+        <span className="text-xs text-[#9CA3AF]">Marketplace</span>
       </div>
     </div>
   )
@@ -122,9 +122,9 @@ export default function AuthPage({ initialMode = 'login' }) {
   }
 
   return (
-    <div className="min-h-screen w-full bg-[#F8F7F4] text-[#1A1A1A] lg:grid lg:grid-cols-2">
+    <div className="min-h-screen w-full bg-[#080813] text-[#F3F4F6] lg:grid lg:grid-cols-2">
       {/* Desktop Left Column: Editorial Campus Hero */}
-      <aside className="relative hidden min-h-screen flex-col justify-end overflow-hidden bg-[#1B3B2B] lg:flex">
+      <aside className="relative hidden min-h-screen flex-col justify-end overflow-hidden bg-[#080813] lg:flex">
         {!heroImgFailed && (
           <img
             src={CAMPUS_IMAGE_URL}
@@ -137,27 +137,27 @@ export default function AuthPage({ initialMode = 'login' }) {
           className="absolute inset-0"
           style={{
             background:
-              'linear-gradient(to bottom, transparent 40%, rgba(17, 22, 19, 0.85) 100%)',
+              'linear-gradient(to bottom, transparent 35%, rgba(8, 8, 19, 0.92) 100%)',
           }}
         />
 
         <div className="relative z-10 p-12">
-          <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-[#E4E6E3]">
+          <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-[#F3F4F6]/85">
             KATHMANDU UNIVERSITY · STUDENT MARKETPLACE
           </p>
-          <h2 className="mt-3 font-serif text-4xl font-semibold tracking-tight text-white lg:text-5xl">
+          <h2 className="mt-3 font-serif text-4xl font-semibold tracking-tight text-[#F3F4F6] lg:text-5xl">
             KU Student Marketplace
           </h2>
-          <p className="mt-3 max-w-md text-base leading-relaxed text-[#E4E6E3]">
+          <p className="mt-3 max-w-md text-base leading-relaxed text-[#F3F4F6]/85">
             Buy, sell, swap, and borrow campus essentials within the Kathmandu
             University student community.
           </p>
 
-          <ul className="mt-6 flex flex-wrap items-center gap-y-2 text-xs font-medium text-[#E4E6E3]">
+          <ul className="mt-6 flex flex-wrap items-center gap-y-2 text-xs font-medium text-[#F3F4F6]/85">
             {HERO_CATEGORIES.map(({ label, Icon }, index) => (
               <li key={label} className="flex items-center">
                 {index > 0 && (
-                  <span className="mx-2.5 text-[#E4E6E3]/60" aria-hidden="true">
+                  <span className="mx-2.5 text-[#F3F4F6]/85/60" aria-hidden="true">
                     ·
                   </span>
                 )}
@@ -170,11 +170,11 @@ export default function AuthPage({ initialMode = 'login' }) {
       </aside>
 
       {/* Right Column: Auth Panel */}
-      <div className="flex min-h-screen flex-col bg-[#F8F7F4]">
+      <div className="flex min-h-screen flex-col bg-[#0E0E13]">
         {/* Mobile Compact Header Bar */}
-        <header className="flex items-center justify-between border-b border-[#DEDCD6] bg-[#F8F7F4] px-6 py-3.5 lg:hidden">
+        <header className="flex items-center justify-between border-b border-[#262630] bg-[#0E0E13] px-6 py-3.5 lg:hidden">
           <BrandHeader compact />
-          <span className="text-[11px] font-medium uppercase tracking-[0.08em] text-[#5F6360]">
+          <span className="text-[11px] font-medium uppercase tracking-[0.08em] text-[#9CA3AF]">
             Dhulikhel
           </span>
         </header>
@@ -188,17 +188,17 @@ export default function AuthPage({ initialMode = 'login' }) {
 
             {/* Greeting Block */}
             <div className="lg:mt-7">
-              <h1 className="font-serif text-[28px] font-semibold leading-tight tracking-tight text-[#1A1A1A] lg:text-[32px]">
-                {isLogin ? 'Welcome back, Student' : 'Create your account'}
+              <h1 className="font-serif text-[28px] font-semibold leading-tight tracking-tight text-[#F3F4F6] lg:text-[32px]">
+                {isLogin ? 'Welcome back!' : 'Create your account'}
               </h1>
-              <p className="mt-1.5 text-sm text-[#5F6360]">
-                Log in with your @student.ku.edu.np account
+              <p className="mt-1.5 text-sm text-[#9CA3AF]">
+                Log in with your account
               </p>
             </div>
 
             {/* Mode Switcher Tabs */}
             <div
-              className="mt-6 grid grid-cols-2 border-b border-[#DEDCD6]"
+              className="mt-6 grid grid-cols-2 border-b border-[#262630]"
               role="tablist"
               aria-label="Authentication mode"
             >
@@ -209,8 +209,8 @@ export default function AuthPage({ initialMode = 'login' }) {
                 onClick={() => handleModeChange('login')}
                 className={`-mb-px cursor-pointer pb-3 text-center text-sm font-medium transition-colors ${
                   isLogin
-                    ? 'border-b-2 border-[#1B3B2B] text-[#1A1A1A]'
-                    : 'text-[#5F6360] hover:text-[#1A1A1A]'
+                    ? 'border-b-2 border-[#3B82F6] text-[#F3F4F6]'
+                    : 'text-[#9CA3AF] hover:text-[#F3F4F6]'
                 }`}
               >
                 Sign In
@@ -222,8 +222,8 @@ export default function AuthPage({ initialMode = 'login' }) {
                 onClick={() => handleModeChange('register')}
                 className={`-mb-px cursor-pointer pb-3 text-center text-sm font-medium transition-colors ${
                   !isLogin
-                    ? 'border-b-2 border-[#1B3B2B] text-[#1A1A1A]'
-                    : 'text-[#5F6360] hover:text-[#1A1A1A]'
+                    ? 'border-b-2 border-[#3B82F6] text-[#F3F4F6]'
+                    : 'text-[#9CA3AF] hover:text-[#F3F4F6]'
                 }`}
               >
                 Register
@@ -232,11 +232,11 @@ export default function AuthPage({ initialMode = 'login' }) {
 
             {/* Role Selector */}
             <div className="mt-5">
-              <span className="mb-2 block text-xs font-medium text-[#5F6360]">
+              <span className="mb-2 block text-xs font-medium text-[#9CA3AF]">
                 Continue as
               </span>
               <div
-                className="grid grid-cols-2 gap-2 rounded-md border border-[#DEDCD6] bg-[#F1EFEA] p-1"
+                className="grid grid-cols-2 gap-2 rounded-md border border-[#262630] bg-[#080813] p-1"
                 role="radiogroup"
                 aria-label="Account role"
               >
@@ -254,8 +254,8 @@ export default function AuthPage({ initialMode = 'login' }) {
                       onClick={() => setRole(id)}
                       className={`flex cursor-pointer items-center justify-center gap-2 rounded-md px-3 py-2 text-sm font-medium transition-colors ${
                         active
-                          ? 'border border-[#DEDCD6] bg-white text-[#1A1A1A]'
-                          : 'border border-transparent text-[#5F6360] hover:text-[#1A1A1A]'
+                          ? 'border border-[#262630] bg-[#16161D] text-[#F3F4F6]'
+                          : 'border border-transparent text-[#9CA3AF] hover:text-[#F3F4F6]'
                       }`}
                     >
                       <Icon className="h-4 w-4" aria-hidden="true" />
@@ -272,7 +272,7 @@ export default function AuthPage({ initialMode = 'login' }) {
                 <div>
                   <label
                     htmlFor="fullName"
-                    className="mb-1.5 block text-sm font-medium text-[#1A1A1A]"
+                    className="mb-1.5 block text-sm font-medium text-[#F3F4F6]"
                   >
                     Full Name
                   </label>
@@ -298,13 +298,13 @@ export default function AuthPage({ initialMode = 'login' }) {
               <div>
                 <label
                   htmlFor="email"
-                  className="mb-1.5 block text-sm font-medium text-[#1A1A1A]"
+                  className="mb-1.5 block text-sm font-medium text-[#F3F4F6]"
                 >
-                  {isLogin ? 'Student Email' : 'Email'}
+                  {isLogin ? 'Email' : 'Email'}
                 </label>
                 <div className="relative">
                   <Mail
-                    className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[#5F6360]"
+                    className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[#9CA3AF]"
                     aria-hidden="true"
                   />
                   <input
@@ -331,7 +331,7 @@ export default function AuthPage({ initialMode = 'login' }) {
               <div>
                 <label
                   htmlFor="password"
-                  className="mb-1.5 block text-sm font-medium text-[#1A1A1A]"
+                  className="mb-1.5 block text-sm font-medium text-[#F3F4F6]"
                 >
                   Password
                 </label>
@@ -358,7 +358,7 @@ export default function AuthPage({ initialMode = 'login' }) {
                     type="button"
                     onClick={() => setShowPassword((prev) => !prev)}
                     aria-label={showPassword ? 'Hide password' : 'Show password'}
-                    className="absolute top-1/2 right-3 flex -translate-y-1/2 cursor-pointer items-center gap-1 text-xs font-medium text-[#5F6360] hover:text-[#1A1A1A]"
+                    className="absolute top-1/2 right-3 flex -translate-y-1/2 cursor-pointer items-center gap-1 text-xs font-medium text-[#9CA3AF] hover:text-[#F3F4F6]"
                   >
                     {showPassword ? (
                       <>
@@ -377,7 +377,7 @@ export default function AuthPage({ initialMode = 'login' }) {
 
               {isLogin && (
                 <div className="flex items-center justify-between pt-0.5 text-sm">
-                  <label className="flex cursor-pointer items-center gap-2 text-[#5F6360]">
+                  <label className="flex cursor-pointer items-center gap-2 text-[#9CA3AF]">
                     <input
                       type="checkbox"
                       checked={loginForm.keepSignedIn}
@@ -387,14 +387,14 @@ export default function AuthPage({ initialMode = 'login' }) {
                           keepSignedIn: e.target.checked,
                         }))
                       }
-                      className="h-4 w-4 rounded border-[#DEDCD6] accent-[#1B3B2B]"
+                      className="h-4 w-4 rounded border-[#262630] bg-[#16161D] accent-[#3B82F6]"
                     />
                     <span>Keep me signed in</span>
                   </label>
                   <button
                     type="button"
                     onClick={handleForgotPassword}
-                    className="cursor-pointer font-medium text-[#1B3B2B] hover:underline"
+                    className="cursor-pointer font-medium text-[#60A5FA] hover:underline"
                   >
                     Forgot password?
                   </button>
@@ -403,7 +403,7 @@ export default function AuthPage({ initialMode = 'login' }) {
 
               <button
                 type="submit"
-                className="relative flex h-11 w-full cursor-pointer items-center justify-center rounded-md bg-[#1B3B2B] px-4 text-sm font-medium text-white transition-colors hover:bg-[#142D21] focus:outline-none focus:ring-2 focus:ring-[#1B3B2B]/25"
+                className="relative flex h-11 w-full cursor-pointer items-center justify-center rounded-md bg-[#3B82F6] px-4 text-sm font-medium text-white transition-colors hover:bg-[#60A5FA] focus:outline-none focus:ring-2 focus:ring-[#3B82F6]/30"
               >
                 <span>
                   {isLogin ? 'Sign In' : 'Create Account'}
@@ -417,22 +417,22 @@ export default function AuthPage({ initialMode = 'login' }) {
 
             {/* Divider */}
             <div className="my-5 flex items-center">
-              <div className="h-px flex-1 bg-[#DEDCD6]" />
-              <div className="h-px flex-1 bg-[#DEDCD6]" />
+              <div className="h-px flex-1 bg-[#262630]" />
+              <div className="h-px flex-1 bg-[#262630]" />
             </div>
 
             {/* Footer */}
             <footer className="mt-6 space-y-3 text-center">
-              <p className="text-sm text-[#5F6360]">
+              <p className="text-sm text-[#9CA3AF]">
                 {isLogin ? (
                   <>
                     Don&apos;t have an account?{' '}
                     <button
                       type="button"
                       onClick={() => handleModeChange('register')}
-                      className="cursor-pointer font-medium text-[#1B3B2B] hover:underline"
+                      className="cursor-pointer font-medium text-[#60A5FA] hover:underline"
                     >
-                      Create a student account
+                      Create an account
                     </button>
                   </>
                 ) : (
@@ -441,14 +441,14 @@ export default function AuthPage({ initialMode = 'login' }) {
                     <button
                       type="button"
                       onClick={() => handleModeChange('login')}
-                      className="cursor-pointer font-medium text-[#1B3B2B] hover:underline"
+                      className="cursor-pointer font-medium text-[#60A5FA] hover:underline"
                     >
                       Sign in
                     </button>
                   </>
                 )}
               </p>
-              <p className="text-xs text-[#5F6360]">
+              <p className="text-xs text-[#9CA3AF]">
                 Kathmandu University · Sem Project Proof of Concept · Dhulikhel,
                 Nepal
               </p>
