@@ -6,10 +6,12 @@
 }
 
 @layer base {
+  html,
   body {
     margin: 0;
-    background-color: #F8F7F4;
-    color: #1A1A1A;
+    background-color: #080813;
+    color: #F3F4F6;
+    color-scheme: dark;
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
