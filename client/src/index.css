@@ -17,3 +17,24 @@
     -moz-osx-font-smoothing: grayscale;
   }
 }
+
+@keyframes order-banner-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-order-banner {
+  animation: order-banner-enter 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-order-banner {
+    animation: none;
+  }
+}
