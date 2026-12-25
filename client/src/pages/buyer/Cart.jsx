@@ -7,11 +7,11 @@ import {
   Plus,
   ShoppingCart,
   Trash2,
-  User,
 } from 'lucide-react'
 import kuLogo from '../../assets/ku-logo.jpg'
 import CartSummaryBox from '../../components/cart/CartSummaryBox'
 import OrderPlacedBanner from '../../components/cart/OrderPlacedBanner'
+import ProfileDropdown from '../../components/common/ProfileDropdown'
 import { formatPrice } from '../../utils/format'
 
 const SAMPLE_CART_ITEMS = [
@@ -249,13 +249,7 @@ export default function Cart() {
               <ArrowLeft className="h-4 w-4 text-[#9CA3AF]" aria-hidden="true" />
               <span>Marketplace</span>
             </Link>
-            <Link
-              to="/login"
-              className="inline-flex h-9 items-center gap-1.5 rounded-md bg-[#3B82F6] px-3.5 text-sm font-medium text-white transition-colors hover:bg-[#60A5FA]"
-            >
-              <User className="h-4 w-4" aria-hidden="true" />
-              <span>Sign In</span>
-            </Link>
+            <ProfileDropdown />
           </nav>
         </div>
       </header>
