@@ -4,6 +4,7 @@ const express = require('express')
 const mongoose = require('mongoose')
 
 const listingRoutes = require('./routes/listingRoutes')
+const { notFound, errorHandler } = require('./middleware/errorHandler')
 
 dotenv.config()
 
@@ -25,6 +26,10 @@ app.get('/api/health', (req, res) => {
 })
 
 app.use('/api/listings', listingRoutes)
+
+// 404 and shared error handler must be registered after all routes
+app.use(notFound)
+app.use(errorHandler)
 
 mongoose
   .connect(MONGO_URI)
