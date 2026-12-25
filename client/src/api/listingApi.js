@@ -31,3 +31,18 @@ export async function fetchCategories() {
   const { data } = await apiClient.get('/listings/categories')
   return Array.isArray(data) ? data : data?.categories || []
 }
+
+export async function createListing(payload) {
+  const { data } = await apiClient.post('/listings', payload)
+  return data
+}
+
+export async function updateListing(id, payload) {
+  const { data } = await apiClient.put(`/listings/${id}`, payload)
+  return data
+}
+
+export async function deleteListing(id) {
+  const { data } = await apiClient.delete(`/listings/${id}`)
+  return data
+}

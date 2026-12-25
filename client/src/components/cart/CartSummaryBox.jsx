@@ -60,7 +60,7 @@ export default function CartSummaryBox({
         type="button"
         onClick={onPlaceOrder}
         disabled={isDisabled}
-        className="mt-5 flex h-11 w-full cursor-pointer items-center justify-center rounded-md bg-[#3B82F6] px-4 text-sm font-medium text-white transition-colors hover:bg-[#60A5FA] focus:outline-none focus:ring-2 focus:ring-[#3B82F6]/30 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-[#3B82F6]"
+        className="mt-5 flex h-11 w-full cursor-pointer items-center justify-center rounded-md bg-[#3B82F6] px-4 text-sm font-medium text-white transition-colors hover:bg-[#2563EB] focus:outline-none focus:ring-2 focus:ring-[#3B82F6]/30 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-[#3B82F6]"
       >
         {isPlacingOrder ? 'Placing Order...' : 'Place Order'}
       </button>

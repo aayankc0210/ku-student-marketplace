@@ -1,22 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Link } from 'react-router-dom'
-import {
-  ArrowUpDown,
-  Package,
-  Search,
-<<<<<<< Updated upstream
-  User,
-  X,
-} from 'lucide-react'
-import kuLogo from '../../assets/ku-logo.jpg'
-import RoleNav from '../../components/RoleNav'
-=======
-  ShoppingCart,
-  X,
-} from 'lucide-react'
-import kuLogo from '../../assets/ku-logo.jpg'
-import ProfileDropdown from '../../components/common/ProfileDropdown'
->>>>>>> Stashed changes
+import { ArrowUpDown, Package, Search, X } from 'lucide-react'
+import Navbar from '../../components/common/Navbar'
 import { fetchCategories, fetchListings } from '../../api/listingApi'
 
 const DEFAULT_CATEGORIES = [
@@ -291,77 +275,38 @@ export default function Home() {
     setSort('newest')
   }
 
+  const searchBar = (
+    <div className="order-3 w-full md:order-2 md:max-w-md md:flex-1">
+      <div className="relative">
+        <Search
+          className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[#9CA3AF]"
+          aria-hidden="true"
+        />
+        <input
+          type="search"
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          placeholder="Search textbooks, hostel gear..."
+          aria-label="Search marketplace listings"
+          className="h-10 w-full rounded-md border border-[#262630] bg-[#16161D] pr-8 pl-9 text-sm text-[#F3F4F6] placeholder:text-[#9CA3AF]/75 transition-colors focus:border-[#3B82F6] focus:outline-none focus:ring-2 focus:ring-[#3B82F6]/20"
+        />
+        {search && (
+          <button
+            type="button"
+            onClick={() => setSearch('')}
+            aria-label="Clear search"
+            className="absolute top-1/2 right-2.5 -translate-y-1/2 cursor-pointer text-[#9CA3AF] hover:text-[#F3F4F6]"
+          >
+            <X className="h-4 w-4" aria-hidden="true" />
+          </button>
+        )}
+      </div>
+    </div>
+  )
+
   return (
     <div className="min-h-screen bg-[#080813] text-[#F3F4F6]">
-      {/* Minimal Top Navbar */}
-      <header className="sticky top-0 z-20 border-b border-[#262630] bg-[#0E0E13]/95 backdrop-blur-sm">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
-          <Link to="/" className="flex items-center gap-2.5">
-            <img
-              src={kuLogo}
-              alt="Kathmandu University logo"
-              className="h-8 w-8 rounded-full border border-[#262630] object-cover"
-            />
-            <span className="font-serif text-lg font-semibold tracking-tight text-[#F3F4F6]">
-              KU Marketplace
-            </span>
-          </Link>
-
-          {/* Search Input */}
-          <div className="order-3 w-full md:order-2 md:max-w-md md:flex-1">
-            <div className="relative">
-              <Search
-                className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[#9CA3AF]"
-                aria-hidden="true"
-              />
-              <input
-                type="search"
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                placeholder="Search textbooks, hostel gear..."
-                aria-label="Search marketplace listings"
-                className="h-10 w-full rounded-md border border-[#262630] bg-[#16161D] pr-8 pl-9 text-sm text-[#F3F4F6] placeholder:text-[#9CA3AF]/75 transition-colors focus:border-[#3B82F6] focus:outline-none focus:ring-2 focus:ring-[#3B82F6]/20"
-              />
-              {search && (
-                <button
-                  type="button"
-                  onClick={() => setSearch('')}
-                  aria-label="Clear search"
-                  className="absolute top-1/2 right-2.5 -translate-y-1/2 cursor-pointer text-[#9CA3AF] hover:text-[#F3F4F6]"
-                >
-                  <X className="h-4 w-4" aria-hidden="true" />
-                </button>
-              )}
-            </div>
-          </div>
-
-          {/* Nav Links */}
-          <nav className="order-2 flex items-center gap-2 md:order-3">
-<<<<<<< Updated upstream
-            <RoleNav />
-            <Link
-              to="/login"
-              className="inline-flex h-9 items-center gap-1.5 rounded-md bg-[#3B82F6] px-3.5 text-sm font-medium text-white transition-colors hover:bg-[#60A5FA]"
-            >
-              <User className="h-4 w-4" aria-hidden="true" />
-              <span>Sign In</span>
-            </Link>
-=======
-            <Link
-              to="/cart"
-              className="inline-flex h-9 items-center gap-1.5 rounded-md border border-[#262630] bg-[#16161D] px-3 text-sm font-medium text-[#F3F4F6] transition-colors hover:border-[#363644]"
-            >
-              <ShoppingCart
-                className="h-4 w-4 text-[#60A5FA]"
-                aria-hidden="true"
-              />
-              <span>Cart</span>
-            </Link>
-            <ProfileDropdown />
->>>>>>> Stashed changes
-          </nav>
-        </div>
-      </header>
+      <Navbar centerContent={searchBar} />
 
       <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
         {/* Page Header */}
@@ -455,7 +400,7 @@ export default function Home() {
               <button
                 type="button"
                 onClick={handleClearFilters}
-                className="mt-5 cursor-pointer rounded-md bg-[#3B82F6] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[#60A5FA]"
+                className="mt-5 cursor-pointer rounded-md bg-[#3B82F6] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[#2563EB]"
               >
                 Clear filters
               </button>
