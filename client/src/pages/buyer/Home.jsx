@@ -4,11 +4,19 @@ import {
   ArrowUpDown,
   Package,
   Search,
+<<<<<<< Updated upstream
   User,
   X,
 } from 'lucide-react'
 import kuLogo from '../../assets/ku-logo.jpg'
 import RoleNav from '../../components/RoleNav'
+=======
+  ShoppingCart,
+  X,
+} from 'lucide-react'
+import kuLogo from '../../assets/ku-logo.jpg'
+import ProfileDropdown from '../../components/common/ProfileDropdown'
+>>>>>>> Stashed changes
 import { fetchCategories, fetchListings } from '../../api/listingApi'
 
 const DEFAULT_CATEGORIES = [
@@ -329,6 +337,7 @@ export default function Home() {
 
           {/* Nav Links */}
           <nav className="order-2 flex items-center gap-2 md:order-3">
+<<<<<<< Updated upstream
             <RoleNav />
             <Link
               to="/login"
@@ -337,6 +346,19 @@ export default function Home() {
               <User className="h-4 w-4" aria-hidden="true" />
               <span>Sign In</span>
             </Link>
+=======
+            <Link
+              to="/cart"
+              className="inline-flex h-9 items-center gap-1.5 rounded-md border border-[#262630] bg-[#16161D] px-3 text-sm font-medium text-[#F3F4F6] transition-colors hover:border-[#363644]"
+            >
+              <ShoppingCart
+                className="h-4 w-4 text-[#60A5FA]"
+                aria-hidden="true"
+              />
+              <span>Cart</span>
+            </Link>
+            <ProfileDropdown />
+>>>>>>> Stashed changes
           </nav>
         </div>
       </header>
