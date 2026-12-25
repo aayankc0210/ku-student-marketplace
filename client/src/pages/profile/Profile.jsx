@@ -1,14 +1,12 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import {
-  ArrowLeft,
   ShoppingBag,
   ShoppingCart,
   Store,
   User,
 } from 'lucide-react'
-import kuLogo from '../../assets/ku-logo.jpg'
-import ProfileDropdown from '../../components/common/ProfileDropdown'
+import Navbar from '../../components/common/Navbar'
 import {
   getActiveView,
   getStoredUser,
@@ -49,31 +47,7 @@ export default function Profile() {
 
   return (
     <div className="min-h-screen bg-[#080813] text-[#F3F4F6]">
-      <header className="sticky top-0 z-20 border-b border-[#262630] bg-[#0E0E13]/95 backdrop-blur-sm">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
-          <Link to="/" className="flex items-center gap-2.5">
-            <img
-              src={kuLogo}
-              alt="Kathmandu University logo"
-              className="h-8 w-8 rounded-full border border-[#262630] object-cover"
-            />
-            <span className="font-serif text-lg font-semibold tracking-tight text-[#F3F4F6]">
-              KU Marketplace
-            </span>
-          </Link>
-
-          <nav className="flex items-center gap-2">
-            <Link
-              to="/"
-              className="inline-flex h-9 items-center gap-1.5 rounded-md border border-[#262630] bg-[#16161D] px-3 text-sm font-medium text-[#F3F4F6] transition-colors hover:border-[#363644]"
-            >
-              <ArrowLeft className="h-4 w-4 text-[#9CA3AF]" aria-hidden="true" />
-              <span>Marketplace</span>
-            </Link>
-            <ProfileDropdown />
-          </nav>
-        </div>
-      </header>
+      <Navbar />
 
       <main className="mx-auto max-w-3xl px-4 py-8 sm:px-6 lg:px-8">
         <div className="border-b border-[#262630] pb-6">
@@ -119,7 +93,7 @@ export default function Profile() {
             <button
               type="button"
               onClick={handleSellerAction}
-              className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-md bg-[#3B82F6] px-4 text-sm font-medium text-white transition-colors hover:bg-[#60A5FA]"
+              className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-md bg-[#3B82F6] px-4 text-sm font-medium text-white transition-colors hover:bg-[#2563EB]"
             >
               {!userIsSeller ? (
                 <>

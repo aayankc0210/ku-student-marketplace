@@ -54,7 +54,7 @@ export default function OrderPlacedBanner({ order, onDismiss }) {
             <div className="mt-5 flex flex-wrap items-center gap-2.5">
               <Link
                 to="/"
-                className="inline-flex h-10 items-center gap-2 rounded-md bg-[#3B82F6] px-4 text-sm font-medium text-white transition-colors hover:bg-[#60A5FA] focus:outline-none focus:ring-2 focus:ring-[#3B82F6]/30"
+                className="inline-flex h-10 items-center gap-2 rounded-md bg-[#3B82F6] px-4 text-sm font-medium text-white transition-colors hover:bg-[#2563EB] focus:outline-none focus:ring-2 focus:ring-[#3B82F6]/30"
               >
                 <span>Continue Browsing</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
