@@ -14,6 +14,7 @@ import {
   updateListing,
 } from '../../api/listingApi'
 import Navbar from '../../components/common/Navbar'
+import IncomingOrders from './IncomingOrders'
 import { formatPrice } from '../../utils/format'
 import {
   getStoredUser,
@@ -57,6 +58,7 @@ export default function SellerDashboard() {
   const [editingId, setEditingId] = useState(null)
   const [confirmDeleteId, setConfirmDeleteId] = useState(null)
   const [deletingId, setDeletingId] = useState(null)
+  const [activeTab, setActiveTab] = useState('listings')
   const [error, setError] = useState('')
 
   const userIsSeller = isSeller(user)
@@ -264,6 +266,42 @@ export default function SellerDashboard() {
               })}
             </div>
 
+            {/* Section Tabs */}
+            <div
+              className="mt-6 flex items-center gap-2 border-b border-[#262630]"
+              role="tablist"
+              aria-label="Seller workspace sections"
+            >
+              {[
+                { id: 'listings', label: 'Listings' },
+                { id: 'orders', label: 'Incoming Orders' },
+              ].map((tab) => {
+                const active = activeTab === tab.id
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => setActiveTab(tab.id)}
+                    className={`-mb-px cursor-pointer px-4 pb-3 text-sm font-medium transition-colors ${
+                      active
+                        ? 'border-b-2 border-[#3B82F6] text-[#F3F4F6]'
+                        : 'text-[#9CA3AF] hover:text-[#F3F4F6]'
+                    }`}
+                  >
+                    {tab.label}
+                  </button>
+                )
+              })}
+            </div>
+
+            {activeTab === 'orders' ? (
+              <div className="mt-6">
+                <IncomingOrders />
+              </div>
+            ) : (
+            <>
             {error && (
               <p
                 role="alert"
@@ -530,6 +568,8 @@ export default function SellerDashboard() {
                 )}
               </section>
             </div>
+            </>
+            )}
           </>
         )}
       </main>

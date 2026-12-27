@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { ArrowUpDown, Package, Search, X } from 'lucide-react'
 import Navbar from '../../components/common/Navbar'
+import ProductCard from '../../components/common/ProductCard'
 import { fetchCategories, fetchListings } from '../../api/listingApi'
 
 const DEFAULT_CATEGORIES = [
@@ -104,74 +105,6 @@ const SAMPLE_LISTINGS = [
     createdAt: '2026-12-16T12:00:00Z',
   },
 ]
-
-const CONDITION_STYLES = {
-  New: 'border-[#6EE7B7]/25 bg-[#6EE7B7]/10 text-[#6EE7B7]',
-  'Like New': 'border-[#6EE7B7]/25 bg-[#6EE7B7]/10 text-[#6EE7B7]',
-  Good: 'border-[#FCD34D]/25 bg-[#FCD34D]/10 text-[#FCD34D]',
-  Fair: 'border-[#94A3B8]/25 bg-[#94A3B8]/10 text-[#94A3B8]',
-}
-
-function formatPrice(price) {
-  return `Rs. ${Number(price || 0).toLocaleString('en-US')}`
-}
-
-function ListingCard({ item }) {
-  const [imgFailed, setImgFailed] = useState(false)
-  const conditionClass =
-    CONDITION_STYLES[item.condition] ||
-    'border-[#262630] bg-[#16161D] text-[#9CA3AF]'
-
-  return (
-    <article className="flex flex-col overflow-hidden rounded-md border border-[#262630] bg-[#0E0E13] transition-colors hover:border-[#363644] hover:bg-[#14141B]">
-      <div className="relative aspect-[4/3] w-full overflow-hidden border-b border-[#262630] bg-[#16161D]">
-        {item.imageUrl && !imgFailed ? (
-          <img
-            src={item.imageUrl}
-            alt={item.title}
-            onError={() => setImgFailed(true)}
-            className="h-full w-full object-cover"
-          />
-        ) : (
-          <div className="flex h-full w-full flex-col items-center justify-center gap-1.5 text-[#9CA3AF]/70">
-            <Package className="h-7 w-7 stroke-[1.5]" aria-hidden="true" />
-            <span className="text-[11px] font-medium uppercase tracking-[0.06em]">
-              {item.category}
-            </span>
-          </div>
-        )}
-      </div>
-
-      <div className="flex flex-1 flex-col justify-between p-4">
-        <div>
-          <div className="flex items-center justify-between gap-2">
-            <span className="text-[11px] font-medium uppercase tracking-[0.06em] text-[#9CA3AF]">
-              {item.category}
-            </span>
-            <span
-              className={`rounded border px-2 py-0.5 text-[11px] font-medium ${conditionClass}`}
-            >
-              {item.condition}
-            </span>
-          </div>
-
-          <h2 className="mt-2 line-clamp-2 text-sm font-semibold leading-snug text-[#F3F4F6]">
-            {item.title}
-          </h2>
-        </div>
-
-        <div className="mt-4 flex items-baseline justify-between border-t border-[#262630] pt-3">
-          <span className="font-serif text-lg font-semibold text-[#60A5FA]">
-            {formatPrice(item.price)}
-          </span>
-          {item.sellerName && (
-            <span className="text-xs text-[#9CA3AF]">by {item.sellerName}</span>
-          )}
-        </div>
-      </div>
-    </article>
-  )
-}
 
 export default function Home() {
   const [search, setSearch] = useState('')
@@ -409,7 +342,7 @@ export default function Home() {
         ) : (
           <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {displayedListings.map((item) => (
-              <ListingCard key={item._id || item.title} item={item} />
+              <ProductCard key={item._id || item.title} item={item} />
             ))}
           </div>
         )}
